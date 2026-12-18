@@ -1,10 +1,86 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>动起来的网页｜Sites 演示</title>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="KING TEAM 交互演示：点按钮切换每周活动量，柱状图与数字一起更新。">
+<title>动起来的网页｜KING TEAM 演示</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 87% 0,#242c58,transparent 52%),#101425;color:#f1f3fc;font:16px system-ui,sans-serif}main{max-width:960px;margin:auto;padding:clamp(22px,6vw,68px)}.tag{color:#bbacff;letter-spacing:.16em;font-size:.75rem;font-weight:800}h1{font-size:clamp(2.6rem,8vw,5.4rem);letter-spacing:-.06em;line-height:1.08;margin:14px 0}p{color:#c2c9e2;line-height:1.7}.panel{margin-top:30px;background:#171d32;border:1px solid #384161;border-radius:24px;padding:clamp(16px,5vw,36px)}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h2{margin:0;font-size:1.15rem}.buttons{display:flex;gap:8px}button{border:1px solid #616992;color:#e0e3fb;background:#202741;border-radius:12px;padding:10px 14px;font:inherit;cursor:pointer}button[aria-pressed="true"]{color:#151129;background:#c4b4ff;border-color:#c4b4ff;font-weight:800}button:focus-visible{outline:2px solid white;outline-offset:3px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}.tile{background:#202741;border-radius:14px;padding:14px}.tile small{color:#c0c8e6;display:block}.tile strong{font-size:2rem}.chart{margin-top:18px;display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(4px,2vw,16px)}.col{text-align:center;min-width:0;color:#ccd2eb;font-size:.75rem}.track{height:140px;display:flex;align-items:end}.bar{width:100%;height:var(--h);background:linear-gradient(#c5b5ff,#6f63da);border-radius:8px 8px 3px 3px;transition:height .28s}.num{height:24px;font-weight:700}.day{margin-top:8px}footer{margin-top:24px;color:#b3bdd9;font-size:.8rem}@media(prefers-reduced-motion:reduce){.bar{transition:none}}
-</style></head><body><main><span class="tag">SITES / 交互演示</span><h1>动起来的网页。</h1><p>这不是截图。点下面的按钮，柱状图和上面的数字会一起更新。</p><section class="panel" aria-label="模拟数据仪表盘"><div class="row"><h2>每周活动量</h2><div class="buttons"><button id="one" aria-pressed="true">本周</button><button id="two" aria-pressed="false">上周</button></div></div><div class="stats" aria-live="polite"><div class="tile"><small>合计</small><strong id="total">0</strong></div><div class="tile"><small>单日最高</small><strong id="peak">0</strong></div></div><div id="chart" class="chart" role="group" aria-label="每日活动量"></div><noscript>启用 JavaScript 后可切换图表。</noscript></section><footer>数据均为虚构 · 仅用于测试 Sites 的可视化效果</footer></main>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 87% 0,#242c58,transparent 52%),#101425;color:#f1f3fc;font:16px system-ui,sans-serif}
+main{max-width:960px;margin:auto;padding:clamp(22px,6vw,68px)}
+.tag{color:#bbacff;letter-spacing:.16em;font-size:.75rem;font-weight:800}
+h1{font-size:clamp(2.6rem,8vw,5.4rem);letter-spacing:-.06em;line-height:1.08;margin:14px 0}
+p{color:#c2c9e2;line-height:1.7}
+.panel{margin-top:30px;background:#171d32;border:1px solid #384161;border-radius:24px;padding:clamp(16px,5vw,36px)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h2{margin:0;font-size:1.15rem}
+.buttons{display:flex;gap:8px}
+button{border:1px solid #616992;color:#e0e3fb;background:#202741;border-radius:12px;padding:10px 14px;font:inherit;cursor:pointer}
+button[aria-pressed="true"]{color:#151129;background:#c4b4ff;border-color:#c4b4ff;font-weight:800}
+button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}
+.tile{background:#202741;border-radius:14px;padding:14px}
+.tile small{color:#c0c8e6;display:block}
+.tile strong{font-size:2rem}
+.chart{margin-top:18px;display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(4px,2vw,16px)}
+.col{text-align:center;min-width:0;color:#ccd2eb;font-size:.75rem}
+.track{height:140px;display:flex;align-items:end}
+.bar{width:100%;height:var(--h);background:linear-gradient(#c5b5ff,#6f63da);border-radius:8px 8px 3px 3px;transition:height .28s}
+.num{height:24px;font-weight:700}
+.day{margin-top:8px}
+footer{margin-top:24px;color:#b3bdd9;font-size:.8rem}
+@media(max-width:560px){.stats{grid-template-columns:1fr 1fr 1fr}.tile strong{font-size:1.4rem}.tile small{white-space:nowrap}h1{font-size:clamp(2.2rem,11vw,5.4rem);white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){.bar{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<span class="tag">KING TEAM / 交互演示</span>
+<h1>动起来的网页。</h1>
+<p>这不是截图。点下面的按钮，柱状图和上面的数字会一起更新。</p>
+<section class="panel" aria-label="模拟数据仪表盘">
+<div class="row"><h2>每周活动量</h2>
+<div class="buttons">
+<button id="one" aria-pressed="true">本周</button>
+<button id="two" aria-pressed="false">上周</button>
+</div></div>
+<div class="stats" aria-live="polite">
+<div class="tile"><small>合计</small><strong id="total">0</strong></div>
+<div class="tile"><small>单日最高</small><strong id="peak">0</strong></div>
+<div class="tile"><small>日均</small><strong id="avg">0</strong></div>
+</div>
+<div id="chart" class="chart" role="group" aria-label="每日活动量"></div>
+<noscript>启用 JavaScript 后可切换图表。</noscript>
+</section>
+<footer>数据均为虚构 · KING TEAM 演示页 · 小布优化版（新增日均统计）</footer>
+</main>
 <script>
-const sets=[[18,32,27,46,38,58,49],[26,19,36,31,43,35,52]],days=["周一","周二","周三","周四","周五","周六","周日"],chart=document.querySelector("#chart"),buttons=[document.querySelector("#one"),document.querySelector("#two")];
-function render(i){const values=sets[i];buttons.forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));document.querySelector("#total").textContent=values.reduce((a,b)=>a+b,0);document.querySelector("#peak").textContent=Math.max(...values);chart.replaceChildren(...values.map((v,j)=>{const node=document.createElement("div");node.className="col";node.setAttribute("aria-label",days[j]+" "+v);node.innerHTML='<div class="num">'+v+'</div><div class="track"><div class="bar" style="--h:'+(v/60*100)+'%"></div></div><div class="day">'+days[j]+'</div>';return node;}));}
-buttons.forEach((b,i)=>b.addEventListener("click",()=>render(i)));render(0);
-</script></body></html>
+const sets=[[18,32,27,46,38,58,49],[26,19,36,31,43,35,52]];
+const days=["周一","周二","周三","周四","周五","周六","周日"];
+const chart=document.querySelector("#chart");
+const buttons=[document.querySelector("#one"),document.querySelector("#two")];
+const totalEl=document.querySelector("#total");
+const peakEl=document.querySelector("#peak");
+const avgEl=document.querySelector("#avg");
+function render(i){
+  const values=sets[i];
+  buttons.forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));
+  const total=values.reduce((a,b)=>a+b,0);
+  totalEl.textContent=total;
+  peakEl.textContent=Math.max(...values);
+  avgEl.textContent=(total/values.length).toFixed(1);
+  chart.replaceChildren(...values.map((v,j)=>{
+    const node=document.createElement("div");
+    node.className="col";
+    node.setAttribute("aria-label",days[j]+" "+v);
+    node.innerHTML='<div class="num">'+v+'</div><div class="track"><div class="bar" style="--h:'+(v/60*100)+'%"></div></div><div class="day">'+days[j]+"</div>";
+    return node;
+  }));
+}
+buttons.forEach((b,i)=>b.addEventListener("click",()=>render(i)));
+render(0);
+</script>
+</body>
+</html>
